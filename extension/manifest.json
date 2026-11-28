@@ -1,11 +1,18 @@
 {
   "manifest_version": 3,
   "name": "LIVE NOTE YouTube CC",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Collect visible YouTube captions into LIVE NOTE locally.",
   "permissions": [
     "storage"
   ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://raspos.github.io/live-note/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
       "matches": [
@@ -13,7 +20,8 @@
       ],
       "js": [
         "youtube.js"
-      ]
+      ],
+      "run_at": "document_idle"
     },
     {
       "matches": [
@@ -21,7 +29,8 @@
       ],
       "js": [
         "bridge.js"
-      ]
+      ],
+      "run_at": "document_start"
     }
   ]
 }
